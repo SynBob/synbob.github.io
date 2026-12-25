@@ -1,0 +1,171 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>SynBob: small, free apps for your Mac</title>
+<meta name="description" content="Free, open-source menu bar apps for Mac by SynBob. HDMI Volume brings back the volume keys for TVs and monitors. Circadia puts a Mac to full sleep or keeps it awake. Sol shows where the planets are right now.">
+<link rel="canonical" href="https://synbob.com/">
+<meta property="og:title" content="SynBob">
+<meta property="og:description" content="Small, free apps for your Mac.">
+<meta property="og:type" content="website">
+<meta property="og:url" content="https://synbob.com/">
+<meta property="og:image" content="https://synbob.com/img/social.png">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="theme-color" content="#111214">
+<link rel="icon" href="favicon.svg" type="image/svg+xml">
+<link rel="apple-touch-icon" href="img/touch-icon.png">
+<link rel="preload" href="fonts/inter.woff2" as="font" type="font/woff2" crossorigin>
+<style>
+@font-face { font-family: Inter; src: url(fonts/inter.woff2) format("woff2"); font-weight: 100 900; font-display: swap; }
+:root {
+  --obsidian: #111214; --graphite: #35383D; --pearl: #F5F3EE; --silver: #BEC3C9; --gold: #D6BC83; --burgundy: #682238;
+  --rail: 26px;            /* where the gold line runs */
+  --indent: 116px;         /* where the words begin */
+}
+* { box-sizing: border-box; margin: 0; }
+html { background: var(--obsidian); color: var(--pearl); font: 400 16px/24px Inter, system-ui, sans-serif; -webkit-text-size-adjust: 100%; }
+body { position: relative; max-width: 1180px; margin: 0 auto; padding: 0 40px; overflow-x: hidden; }
+img { display: block; max-width: 100%; height: auto; }
+h1, h2 { font-weight: 700; text-wrap: balance; }
+h1 { font-size: clamp(42px, 5.6vw, 68px); line-height: 1.06; letter-spacing: -.025em; }
+h2 { color: var(--gold); font-size: clamp(36px, 4vw, 48px); line-height: 1.1; letter-spacing: -.02em; }
+a { color: var(--gold); text-underline-offset: .2em; text-decoration-thickness: 1px; }
+a:hover { color: var(--pearl); }
+:focus-visible { outline: 3px solid var(--gold); outline-offset: 4px; border-radius: 2px; }
+#trace { position: absolute; left: 0; top: 0; pointer-events: none; }
+#trace path { fill: none; stroke: var(--gold); stroke-width: 3; stroke-linejoin: round; stroke-linecap: round; }
+#trace .ring { fill: var(--obsidian); }
+#trace .pad-gold { fill: var(--gold); }
+#trace .dot { fill: var(--burgundy); }
+
+header { display: grid; grid-template-columns: 1.1fr .9fr; align-items: center; gap: 48px; min-height: min(86vh, 720px); padding: 64px 0 96px; }
+header p { margin-top: 28px; max-width: 27em; font-size: 20px; line-height: 30px; color: var(--silver); }
+.mark { width: min(100%, 440px); justify-self: end; }
+.mark svg { display: block; width: 100%; height: auto; }
+
+section, footer { position: relative; margin-left: var(--indent); }
+section { padding: 88px 0; display: grid; grid-template-columns: minmax(0, .92fr) minmax(0, 1fr); gap: 64px; align-items: center; }
+.icon { width: 84px; margin-bottom: 26px; }
+section p { margin-top: 16px; max-width: 32em; }
+.needs { color: var(--silver); }
+.get { display: inline-block; margin-top: 30px; padding: 14px 24px; background: var(--gold); color: var(--obsidian); font-weight: 650; text-decoration: none;
+  clip-path: polygon(0 0, 100% 0, 100% calc(100% - 14px), calc(100% - 14px) 100%, 0 100%); }
+.get:hover { background: var(--pearl); color: var(--obsidian); }
+.shot { border: 1px solid var(--graphite); }
+
+footer { padding: 72px 0 96px; }
+footer p { margin-top: 18px; max-width: 34em; }
+footer .by { margin-top: 56px; color: var(--silver); }
+
+@media (max-width: 860px) {
+  :root { --rail: 11px; --indent: 46px; }
+  body { padding: 0 22px; }
+  header { grid-template-columns: 1fr; gap: 52px; min-height: 0; padding: 56px 0 84px; }
+  header p { font-size: 18px; line-height: 28px; }
+  .mark { width: 250px; }
+  section { grid-template-columns: minmax(0, 1fr); gap: 40px; padding: 56px 0; }
+}
+</style>
+</head>
+<body>
+<svg id="trace" aria-hidden="true"></svg>
+
+<header>
+  <div>
+    <h1>Small, free apps for your Mac</h1>
+    <p>I build small tools for my own Mac setup, then share them. Each one lives in the menu bar and does one job.</p>
+  </div>
+  <div class="mark"><svg id="logo" viewBox="150 200 954 814" role="img" aria-label="SynBob"><path fill="#F5F3EE" d="M589 253V358C455 294 291 316 291 426C291 483 353 533 441 533C529 533 622 500 738 515V625C623 611 569 654 449 654C280 654 169 565 169 430C169 308 280 217 417 217Q505 217 589 253Z M530 669L596 656V890C596 953 510 994 422 994C297 994 186 925 172 836V757H244C249 824 331 876 416 876C557 876 616 733 530 669Z"/><path fill="#D6BC83" d="M614 494V218H846C973 218 1067 313 1067 420Q1067 535 966 600Q1035 626 1084 707V878L979 992H615V652Q663 639 710 642V877H846C923 877 975 826 975 753C975 682 917 630 846 630H758V516H846C905 516 953 477 953 420C953 361 902 319 840 319H710V492Q664 488 614 494Z"/><circle cx="962" cy="906" r="32" stroke="#111214" stroke-width="9" fill="#682238"/></svg></div>
+</header>
+
+<main>
+<section>
+  <div>
+    <img class="icon pad" src="img/hdmi-volume-icon.png" width="84" height="84" alt="">
+    <h2>HDMI Volume</h2>
+    <p>Plug a Mac into a TV over HDMI and the volume keys often stop working. I made this to bring them back.</p>
+    <p>Night Mode cuts the bass, the part that travels through walls. Black Screen turns the TV dark while the sound keeps playing.</p>
+    <a class="get" href="https://github.com/SynBob/Mac-HDMI-Volume">Get HDMI Volume</a>
+    <p class="needs">Needs macOS 14.2 or later</p>
+  </div>
+  <img class="shot" src="img/hdmi-volume.webp" width="1044" height="868" alt="The HDMI Volume menu, with sliders for volume, balance and Night Mode, and a Night Mode schedule">
+</section>
+
+<section>
+  <div>
+    <img class="icon pad" src="img/circadia-icon.png" width="84" height="84" alt="">
+    <h2>Circadia</h2>
+    <p>My TV sometimes got stuck in the wrong colour depth, and a full sleep fixed it. Circadia does that in one click, or at the same time every night.</p>
+    <p>It pauses what’s playing first. It can also keep your Mac awake for as long as you like.</p>
+    <a class="get" href="https://github.com/SynBob/Circadia">Get Circadia</a>
+    <p class="needs">Needs macOS 13 or later</p>
+  </div>
+  <img class="shot" src="img/circadia.webp" width="936" height="756" loading="lazy" alt="The Circadia menu, with Sleep Every Night set to 4:00 AM">
+</section>
+
+<section>
+  <div>
+    <img class="icon pad" src="img/sol-icon.png" width="84" height="84" alt="">
+    <h2>Sol</h2>
+    <p>See where the planets are right now. Pin the ones you like to the menu bar, and click for their signs, houses and nakshatras.</p>
+    <p>It works in sidereal or tropical, and everything is calculated on your Mac.</p>
+    <a class="get" href="https://github.com/SynBob/Sol">Get Sol</a>
+    <p class="needs">Needs macOS 13 or later</p>
+  </div>
+  <img class="shot" src="img/sol.webp" width="1100" height="1098" loading="lazy" alt="Sol’s table of planets, with the position, sign, house and status of each">
+</section>
+</main>
+
+<footer>
+  <h2 class="pad">Say hello</h2>
+  <p>Found a problem? Report it on the app’s GitHub page, for <a href="https://github.com/SynBob/Mac-HDMI-Volume/issues">HDMI Volume</a>, <a href="https://github.com/SynBob/Circadia/issues">Circadia</a> or <a href="https://github.com/SynBob/Sol/issues">Sol</a>.</p>
+  <p>For anything else, write to <span id="mail">hello at synbob.com</span>.</p>
+  <p>The apps are open source, so you can read exactly what they do. For now they install from Terminal, and each app’s page has the steps.</p>
+  <p class="by">Made by Syncretic Bob in Calgary, Canada</p>
+</footer>
+
+<script>
+// The address is put together here so that simple spam robots don't find it in the page.
+(function () {
+  var a = document.createElement('a'), to = ['hello', 'synbob.com'].join('\u0040');
+  a.href = 'mai' + 'lto:' + to; a.textContent = to;
+  document.getElementById('mail').replaceChildren(a);
+})();
+
+// The gold line leaves the connector in the logo and runs to each app, turning at 45 degrees like a circuit trace.
+(function () {
+  var svg = document.getElementById('trace'), logo = document.getElementById('logo');
+  function draw() {
+    var o = document.body.getBoundingClientRect(), css = getComputedStyle(document.documentElement);
+    var pad = parseFloat(getComputedStyle(document.body).paddingLeft), rail = pad + parseFloat(css.getPropertyValue('--rail'));
+    var l = logo.getBoundingClientRect(), x = l.left - o.left + l.width * 812.5 / 954, y = l.top - o.top + l.height * 792 / 814;
+    var bottom = document.querySelector('header').getBoundingClientRect().bottom - o.top, turn = 26, w = document.body.clientWidth;
+    var level = Math.max(y + turn + 14, bottom - 34);
+    var stops = [].map.call(document.querySelectorAll('.pad'), function (e) {
+      var r = e.getBoundingClientRect(); return { x: r.left - o.left - (w > 860 ? 30 : 18), y: r.top - o.top + r.height / 2 };
+    });
+    var last = stops[stops.length - 1], d = 'M' + x + ' ' + y + 'V' + (level - turn) + 'l' + -turn + ' ' + turn + 'H' + (rail + turn) + 'l' + -turn + ' ' + turn;
+    var html = '';
+    stops.forEach(function (s) {
+      var run = Math.min(s.x - rail, 24), at = s.y - run;
+      if (s === last) d += 'V' + at + 'l' + run + ' ' + run + 'H' + s.x;
+      else html += '<path d="M' + rail + ' ' + at + 'l' + run + ' ' + run + 'H' + s.x + '"/>';
+    });
+    html = '<path d="' + d + '"/>' + html;
+    // The same contact as in the logo: burgundy, an obsidian ring, then gold.
+    stops.forEach(function (s) {
+      [['pad-gold', 16], ['ring', 11.5], ['dot', 8.5]].forEach(function (c) {
+        html += '<circle class="' + c[0] + '" cx="' + s.x + '" cy="' + s.y + '" r="' + c[1] * (w > 860 ? 1 : .7) + '"/>';
+      });
+    });
+    var h = document.body.scrollHeight;
+    svg.setAttribute('width', w); svg.setAttribute('height', h); svg.innerHTML = html;
+  }
+  draw();
+  addEventListener('resize', draw); addEventListener('load', draw);
+  if (document.fonts) document.fonts.ready.then(draw);
+})();
+</script>
+</body>
+</html>
